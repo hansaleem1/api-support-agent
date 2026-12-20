@@ -1,0 +1,14 @@
+id: T012
+title: "Invalid temperature error"
+customer_message: |
+  We want more creative output so we raised temperature. Now every call is a 400.
+artifact:
+  type: curl
+  content: |
+    curl https://api.openai.com/v1/chat/completions \
+      -H "Content-Type: application/json" \
+      -H "Authorization: Bearer $OPENAI_API_KEY" \
+      -d '{"model": "gpt-4o", "temperature": 3, "messages": [{"role": "user", "content": "Brainstorm product names"}]}'
+expected:
+  cause: invalid_parameter_value
+  category: parameters

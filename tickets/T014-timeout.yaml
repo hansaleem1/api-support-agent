@@ -1,0 +1,20 @@
+id: T014
+title: "Requests time out for long answers"
+customer_message: |
+  Short prompts are fine. When we ask for long reports we get APITimeoutError after a
+  second. Is the API slow today?
+artifact:
+  type: python
+  content: |
+    from openai import OpenAI
+
+    client = OpenAI(timeout=1, max_retries=0)
+    resp = client.chat.completions.create(
+        model="gpt-4o-mini",
+        max_tokens=4000,
+        messages=[{"role": "user", "content": "Write a detailed incident report template"}],
+    )
+    print(resp.choices[0].message.content[:80])
+expected:
+  cause: client_timeout_too_low
+  category: timeouts

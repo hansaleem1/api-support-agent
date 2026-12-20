@@ -1,0 +1,20 @@
+id: T025
+title: "Migrating to o3-mini: model and parameter errors"
+customer_message: |
+  We're moving a prompt to the reasoning model. First it said the model doesn't exist,
+  then we think there's another error behind it.
+artifact:
+  type: python
+  content: |
+    from openai import OpenAI
+
+    client = OpenAI()
+    resp = client.chat.completions.create(
+        model="o3mini",
+        max_tokens=800,
+        messages=[{"role": "user", "content": "Review this SQL for injection risks"}],
+    )
+    print(resp.choices[0].message.content)
+expected:
+  cause: model_not_found
+  category: models

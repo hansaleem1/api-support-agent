@@ -1,0 +1,19 @@
+id: T016
+title: "404 Invalid URL after moving the base URL to config"
+customer_message: |
+  We moved the API base URL into our config file. Now every call returns 404
+  "Invalid URL (POST /chat/completions)".
+artifact:
+  type: python
+  content: |
+    from openai import OpenAI
+
+    client = OpenAI(base_url="https://api.openai.com")
+    resp = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[{"role": "user", "content": "Hello"}],
+    )
+    print(resp.choices[0].message.content)
+expected:
+  cause: wrong_base_url
+  category: configuration

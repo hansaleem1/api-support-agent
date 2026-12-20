@@ -1,0 +1,20 @@
+id: T013
+title: "Summarising a long PDF fails"
+customer_message: |
+  Our PDF summariser works on short documents but fails on our 400-page annual report
+  with a 400 error about context length.
+artifact:
+  type: python
+  content: |
+    from openai import OpenAI
+
+    client = OpenAI()
+    document = "Revenue grew in every region this quarter. " * 15000  # text from the PDF loader
+    resp = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[{"role": "user", "content": "Summarise this report:\n" + document}],
+    )
+    print(resp.choices[0].message.content)
+expected:
+  cause: context_length_exceeded
+  category: limits

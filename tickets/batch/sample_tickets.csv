@@ -1,0 +1,70 @@
+id,subject,body
+B001,429 Too Many Requests in our worker pool,"We run 40 workers and they all get this at peak:
+
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for gpt-4o-mini in organization org-xyz on requests per min (RPM): Limit 500, Used 500, Requested 1.', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+B002,Rate limit errors during backfill,Backfilling 2M rows. After a minute we see 'Rate limit reached ... tokens per min (TPM)'. Error code: 429. How do we raise limits?
+B003,Getting 429 from a single script,Error code: 429 - rate_limit_exceeded. We're only one developer testing locally in a tight loop.
+B004,429s from our Zapier-style integration,Our integration fires on every webhook and we see HTTP 429 with code rate_limit_exceeded several times an hour.
+B005,RateLimitError despite low traffic?,"openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details.', 'type': 'insufficient_quota', 'code': 'insufficient_quota'}}"
+B006,Quota error on a brand-new project,"New project, created a key, first call says 'You exceeded your current quota'. Error code: 429, insufficient_quota."
+B007,Billing: quota exceeded but we have credits,We topped up $50 yesterday and still get insufficient_quota (429).
+B008,curl returns 401,"Following the docs:
+
+curl https://api.openai.com/v1/chat/completions \
+  -H ""Content-Type: application/json"" \
+  -H 'Authorization: Bearer $OPENAI_API_KEY' \
+  -d '{""model"": ""gpt-4o-mini"", ""messages"": [{""role"": ""user"", ""content"": ""hi""}]}'"
+B009,401 from shell script,"Our deploy script does this and gets 401 every time:
+
+curl https://api.openai.com/v1/chat/completions \
+  -H ""Content-Type: application/json"" \
+  -H 'Authorization: Bearer ${OPENAI_API_KEY}' \
+  -d '{""model"": ""gpt-4o-mini"", ""messages"": [{""role"": ""user"", ""content"": ""hi""}]}'"
+B010,Invalid API key after rotation,"We rotated keys on Monday. Since then: openai.AuthenticationError: Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-proj-****abcd.', 'code': 'invalid_api_key'}}"
+B011,Key stopped working,Error code: 401 - Incorrect API key provided. It was working last week and nobody changed it (we think).
+B012,Model not found: gpt-4-turbo-preview,"Error code: 404 - {'error': {'message': 'The model `gpt-4-turbo-preview` does not exist or you do not have access to it.', 'code': 'model_not_found'}}"
+B013,Model does not exist,"```python
+from openai import OpenAI
+client = OpenAI()
+print(client.chat.completions.create(model=""gpt-4o-mni"", messages=[{""role"": ""user"", ""content"": ""hi""}]).choices[0].message.content)
+```"
+B014,Mistral: invalid model,"Calling the Mistral endpoint:
+
+curl https://api.mistral.ai/v1/chat/completions \
+  -H ""Content-Type: application/json"" \
+  -H ""Authorization: Bearer $MISTRAL_API_KEY"" \
+  -d '{""model"": ""mistral-small"", ""messages"": [{""role"": ""user"", ""content"": ""Salut""}]}'"
+B015,model_not_found for fine-tune,Error code: 404 model_not_found for ft:gpt-4o-mini:acme::abc123 when called from our staging project.
+B016,Invalid URL errors after SDK config change,"We get: Error code: 404 - {'error': {'message': 'Invalid URL (POST /chat/completions)', 'type': 'invalid_request_error'}}"
+B017,404 Invalid URL from proxy,"```python
+from openai import OpenAI
+client = OpenAI(base_url=""https://api.openai.com/v1/chat/completions"")
+r = client.chat.completions.create(model=""gpt-4o-mini"", messages=[{""role"": ""user"", ""content"": ""hi""}])
+print(r.choices[0].message.content)
+```"
+B018,Invalid URL (POST /v1/v1/embeddings),Error code: 404 Invalid URL (POST /v1/v1/embeddings). Our gateway adds /v1.
+B019,Timeouts on long generations,openai.APITimeoutError: Request timed out. Happens only for long outputs (2k+ tokens).
+B020,ReadTimeout with httpx,"httpx.ReadTimeout: The read operation timed out, when generating long contracts."
+B021,Request timed out in Lambda,Our AWS Lambda has a 10s timeout and calls fail with 'Request timed out' on longer prompts.
+B022,ChatCompletion removed?,"After pip install -U openai: APIRemovedInV1: You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0"
+B023,Old tutorial code fails,"```python
+import openai
+resp = openai.ChatCompletion.create(model=""gpt-4o-mini"", messages=[{""role"": ""user"", ""content"": ""hi""}])
+print(resp[""choices""][0][""message""][""content""])
+```"
+B024,Embedding.create no longer supported,"You tried to access openai.Embedding, but this is no longer supported in openai>=1.0.0"
+B025,Context length exceeded on chat history,"Error code: 400 - This model's maximum context length is 128000 tokens. However, you requested 131204 tokens. code: context_length_exceeded"
+B026,Long transcripts fail,We summarise meeting transcripts; long ones fail with context_length_exceeded (400).
+B027,Can't parse JSON body,Sending from PHP. Error: 400 We could not parse the JSON body of your request.
+B028,JSON body error from curl,"curl https://api.openai.com/v1/chat/completions \
+  -H ""Content-Type: application/json"" \
+  -H ""Authorization: Bearer $OPENAI_API_KEY"" \
+  -d '{""model"": ""gpt-4o-mini"", ""messages"": [{""role"": ""user"", ""content"": ""hi""}],}'"
+B029,Streaming JSONDecodeError,json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0) while reading the stream=True response line by line.
+B030,503 errors this morning,From 08:10 to 08:35 UTC roughly 30% of calls returned 503 'The server is overloaded or not ready yet'. Request IDs attached.
+B031,Intermittent 500s,We see HTTP 500 server_error on ~2% of requests to gpt-4o since yesterday.
+B032,o3-mini max_tokens unsupported,Error code: 400 - Unsupported parameter: 'max_tokens' is not supported with this model. Use 'max_completion_tokens' instead.
+B033,Answers are worse than last month,The model's answers for our classification prompt feel less accurate than in November. Nothing errors.
+B034,How do I get an invoice?,Where can I download invoices for our company's account?
+B035,Tool call 400,Error code: 400 - Invalid parameter: messages with role 'tool' must be a response to a preceeding message with 'tool_calls'.
+B036,Empty embedding input,Error code: 400 - '$.input[3]' is invalid: the input must not be an empty string.

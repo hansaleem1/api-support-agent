@@ -1,0 +1,15 @@
+id: T022
+title: "Invalid value for role after porting chat history"
+customer_message: |
+  We ported conversation history from our old chatbot framework and now get 400
+  "Invalid value: 'bot'".
+artifact:
+  type: curl
+  content: |
+    curl https://api.openai.com/v1/chat/completions \
+      -H "Content-Type: application/json" \
+      -H "Authorization: Bearer $OPENAI_API_KEY" \
+      -d '{"model": "gpt-4o-mini", "messages": [{"role": "user", "content": "Hi"}, {"role": "bot", "content": "Hello! How can I help?"}, {"role": "user", "content": "Track my order"}]}'
+expected:
+  cause: invalid_message_role
+  category: request_format

@@ -1,0 +1,230 @@
+[
+  {
+    "cause": "model_not_found",
+    "category": "models",
+    "title": "Model name misspelt, retired or not available to this project",
+    "count": 4,
+    "tickets": [
+      "B012",
+      "B013",
+      "B014",
+      "B015"
+    ],
+    "fix_verified": 2,
+    "escalated": 0,
+    "docs_fix": "Show model IDs in a copyable table with aliases and retirement dates.",
+    "product_fix": "Suggest the closest valid model ID in the 404 message."
+  },
+  {
+    "cause": "rate_limit_no_backoff",
+    "category": "rate_limits",
+    "title": "Rate limit hit and the client does not retry with backoff",
+    "count": 4,
+    "tickets": [
+      "B001",
+      "B002",
+      "B003",
+      "B004"
+    ],
+    "fix_verified": 0,
+    "escalated": 0,
+    "docs_fix": "Link the backoff cookbook from the 429 error page and show the SDK's built-in retry setting.",
+    "product_fix": "Default SDK retries can be silently turned off; warn when max_retries=0 is combined with high request rates."
+  },
+  {
+    "cause": "client_timeout_too_low",
+    "category": "timeouts",
+    "title": "Client timeout shorter than generation time",
+    "count": 3,
+    "tickets": [
+      "B019",
+      "B020",
+      "B021"
+    ],
+    "fix_verified": 0,
+    "escalated": 0,
+    "docs_fix": "Document expected latency per output size and recommend streaming.",
+    "product_fix": "Send keep-alive bytes or headers early on long non-streaming requests."
+  },
+  {
+    "cause": "insufficient_quota",
+    "category": "billing",
+    "title": "Account or project out of quota / credits",
+    "count": 3,
+    "tickets": [
+      "B005",
+      "B006",
+      "B007"
+    ],
+    "fix_verified": 0,
+    "escalated": 0,
+    "docs_fix": "Split the 429 docs into 'rate limited' and 'out of quota' with a decision table.",
+    "product_fix": "Use a status code other than 429 (e.g. 402) for quota, so retry logic does not hammer it."
+  },
+  {
+    "cause": "sdk_version_mismatch",
+    "category": "sdk",
+    "title": "Pre-1.0 SDK code (openai.ChatCompletion) running on SDK >= 1.0",
+    "count": 3,
+    "tickets": [
+      "B022",
+      "B023",
+      "B024"
+    ],
+    "fix_verified": 1,
+    "escalated": 0,
+    "docs_fix": "Keep the migration guide linked from old tutorials that still rank in search.",
+    "product_fix": "`openai migrate` already exists; surface it in the exception."
+  },
+  {
+    "cause": "wrong_base_url",
+    "category": "configuration",
+    "title": "Base URL missing or duplicating /v1, or pointing at the wrong host",
+    "count": 3,
+    "tickets": [
+      "B016",
+      "B017",
+      "B018"
+    ],
+    "fix_verified": 1,
+    "escalated": 0,
+    "docs_fix": "One canonical base URL line in every SDK quickstart, and the same for OpenAI-compatible providers.",
+    "product_fix": "Redirect or explain requests that miss /v1."
+  },
+  {
+    "cause": "auth_env_var_not_expanded",
+    "category": "authentication",
+    "title": "API key env var sent literally (single-quoted in the shell)",
+    "count": 2,
+    "tickets": [
+      "B008",
+      "B009"
+    ],
+    "fix_verified": 2,
+    "escalated": 0,
+    "docs_fix": "Show the curl quickstart with double quotes and a callout that single quotes stop $VAR expansion.",
+    "product_fix": "Detect keys that start with '$' and return a specific hint in the 401 message."
+  },
+  {
+    "cause": "auth_invalid_or_revoked_key",
+    "category": "authentication",
+    "title": "Key is wrong, revoked or from another project",
+    "count": 2,
+    "tickets": [
+      "B010",
+      "B011"
+    ],
+    "fix_verified": 0,
+    "escalated": 0,
+    "docs_fix": "Explain key scoping (project keys vs user keys) next to the 401 error reference.",
+    "product_fix": "Return which project or state (revoked, expired) the key is in when it is safe to do so."
+  },
+  {
+    "cause": "context_length_exceeded",
+    "category": "limits",
+    "title": "Prompt plus requested output is larger than the context window",
+    "count": 2,
+    "tickets": [
+      "B025",
+      "B026"
+    ],
+    "fix_verified": 0,
+    "escalated": 0,
+    "docs_fix": "Token counting guide with a worked chunking example.",
+    "product_fix": "Optional server-side truncation strategy ('auto')."
+  },
+  {
+    "cause": "malformed_json_body",
+    "category": "request_format",
+    "title": "Request body is not valid JSON",
+    "count": 2,
+    "tickets": [
+      "B027",
+      "B028"
+    ],
+    "fix_verified": 1,
+    "escalated": 0,
+    "docs_fix": "Add a 'common JSON mistakes' box to the API reference.",
+    "product_fix": "Include the parser position (line/column) in the 400 message."
+  },
+  {
+    "cause": "server_overloaded",
+    "category": "platform",
+    "title": "Provider-side 5xx / overload",
+    "count": 2,
+    "tickets": [
+      "B030",
+      "B031"
+    ],
+    "fix_verified": 0,
+    "escalated": 2,
+    "docs_fix": "Status page link and retry guidance on the 5xx error page.",
+    "product_fix": "Return a retry-after header on 503."
+  },
+  {
+    "cause": "embeddings_empty_input",
+    "category": "request_format",
+    "title": "Empty string in an embeddings batch",
+    "count": 1,
+    "tickets": [
+      "B036"
+    ],
+    "fix_verified": 0,
+    "escalated": 0,
+    "docs_fix": "Mention empty-string rejection in the embeddings reference.",
+    "product_fix": "Return a zero vector or skip empty items with a warning."
+  },
+  {
+    "cause": "stream_parsing_error",
+    "category": "streaming",
+    "title": "Client parses SSE lines as JSON without the 'data: ' prefix or [DONE]",
+    "count": 1,
+    "tickets": [
+      "B029"
+    ],
+    "fix_verified": 0,
+    "escalated": 0,
+    "docs_fix": "Raw SSE example with prefix handling and the [DONE] sentinel.",
+    "product_fix": "Ship a tiny SSE helper for users who cannot use the SDK."
+  },
+  {
+    "cause": "tool_message_without_tool_call",
+    "category": "tool_calling",
+    "title": "Tool result sent without the assistant message that requested it",
+    "count": 1,
+    "tickets": [
+      "B035"
+    ],
+    "fix_verified": 0,
+    "escalated": 0,
+    "docs_fix": "Function-calling guide: show the full message list after one round.",
+    "product_fix": "Name the missing tool_call_id and the expected message order."
+  },
+  {
+    "cause": "unsupported_parameter",
+    "category": "parameters",
+    "title": "Parameter not supported by this model (e.g. max_tokens on reasoning models)",
+    "count": 1,
+    "tickets": [
+      "B032"
+    ],
+    "fix_verified": 0,
+    "escalated": 0,
+    "docs_fix": "Per-model parameter support matrix.",
+    "product_fix": "Accept max_tokens as an alias on reasoning models."
+  },
+  {
+    "cause": "unknown",
+    "category": "unknown",
+    "title": "Needs human triage",
+    "count": 2,
+    "tickets": [
+      "B033",
+      "B034"
+    ],
+    "fix_verified": 0,
+    "escalated": 0,
+    "docs_fix": null,
+    "product_fix": null
+  }
+]

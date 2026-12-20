@@ -1,0 +1,17 @@
+id: T004
+title: "Cron script hits 429 every run"
+customer_message: |
+  A cron job fires this curl every minute along with 30 others. Most runs fail with 429
+  rate_limit_exceeded. Is our account throttled?
+artifact:
+  type: curl
+  content: |
+    curl -s https://api.openai.com/v1/chat/completions \
+      -H "Content-Type: application/json" \
+      -H "Authorization: Bearer $OPENAI_API_KEY" \
+      -d '{"model": "gpt-4o-mini", "messages": [{"role": "user", "content": "Classify: refund request"}]}'
+sandbox_env:
+  OPENAI_API_KEY: sk-test-burst-0004
+expected:
+  cause: rate_limit_no_backoff
+  category: rate_limits

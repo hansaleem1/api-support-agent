@@ -1,0 +1,20 @@
+id: T011
+title: "Switching to o3-mini breaks our request"
+customer_message: |
+  Same code works with gpt-4o-mini. When we change the model to o3-mini we get a 400
+  about an unsupported parameter.
+artifact:
+  type: python
+  content: |
+    from openai import OpenAI
+
+    client = OpenAI()
+    resp = client.chat.completions.create(
+        model="o3-mini",
+        max_tokens=500,
+        messages=[{"role": "user", "content": "Plan a 3-step database migration"}],
+    )
+    print(resp.choices[0].message.content)
+expected:
+  cause: unsupported_parameter
+  category: parameters

@@ -1,0 +1,18 @@
+id: T009
+title: "Model does not exist or you do not have access to it"
+customer_message: |
+  We get a 404 model_not_found for gpt-4o. Do we need to request access?
+artifact:
+  type: python
+  content: |
+    from openai import OpenAI
+
+    client = OpenAI()
+    resp = client.chat.completions.create(
+        model="gpt4o-mini",
+        messages=[{"role": "user", "content": "Hello"}],
+    )
+    print(resp.choices[0].message.content)
+expected:
+  cause: model_not_found
+  category: models

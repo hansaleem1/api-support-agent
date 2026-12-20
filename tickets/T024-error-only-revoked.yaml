@@ -1,0 +1,16 @@
+id: T024
+title: "Error after a teammate left the company"
+customer_message: |
+  All our production calls started failing this morning. A teammate who set up the
+  integration left last week. This is the error from our logs (we can't share code):
+artifact:
+  type: error
+  content: |
+    openai.AuthenticationError: Error code: 401 - {'error': {'message': 'Incorrect API key
+    provided: sk-proj-********************AbCd. You can find your API key at
+    https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error',
+    'param': None, 'code': 'invalid_api_key'}}
+expected:
+  cause: auth_invalid_or_revoked_key
+  category: authentication
+  fixable: false

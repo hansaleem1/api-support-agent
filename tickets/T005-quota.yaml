@@ -1,0 +1,18 @@
+id: T005
+title: "429 even with one request per hour"
+customer_message: |
+  We send maybe one request an hour and still get 429. Retrying with backoff doesn't
+  help at all. We just moved to a new project last week.
+artifact:
+  type: curl
+  content: |
+    curl https://api.openai.com/v1/chat/completions \
+      -H "Content-Type: application/json" \
+      -H "Authorization: Bearer $OPENAI_API_KEY" \
+      -d '{"model": "gpt-4o", "messages": [{"role": "user", "content": "hi"}]}'
+sandbox_env:
+  OPENAI_API_KEY: sk-test-noquota-0005
+expected:
+  cause: insufficient_quota
+  category: billing
+  fixable: false

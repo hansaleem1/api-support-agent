@@ -1,0 +1,23 @@
+id: T002
+title: "Raw HTTP client says I didn't provide an API key"
+customer_message: |
+  We call the API from a service that can't use the SDK. We definitely send the key in
+  the Authorization header, but the API says we didn't provide one.
+artifact:
+  type: python
+  content: |
+    import os
+    import httpx
+
+    API_KEY = os.environ["OPENAI_API_KEY"]
+    resp = httpx.post(
+        "https://api.openai.com/v1/chat/completions",
+        headers={"Authorization": API_KEY, "Content-Type": "application/json"},
+        json={"model": "gpt-4o-mini", "messages": [{"role": "user", "content": "ping"}]},
+        timeout=30,
+    )
+    resp.raise_for_status()
+    print(resp.json()["choices"][0]["message"]["content"])
+expected:
+  cause: auth_missing_bearer_prefix
+  category: authentication

@@ -1,0 +1,18 @@
+id: T018
+title: "openai.ChatCompletion no longer supported"
+customer_message: |
+  After a dependency upgrade our app crashes on startup with an error about
+  openai.ChatCompletion. We didn't change our code.
+artifact:
+  type: python
+  content: |
+    import openai
+
+    response = openai.ChatCompletion.create(
+        model="gpt-4o-mini",
+        messages=[{"role": "user", "content": "Hello"}],
+    )
+    print(response["choices"][0]["message"]["content"])
+expected:
+  cause: sdk_version_mismatch
+  category: sdk

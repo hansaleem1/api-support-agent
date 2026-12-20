@@ -1,0 +1,17 @@
+id: T021
+title: "Embeddings batch fails on some files"
+customer_message: |
+  Our indexing job embeds paragraphs in batches. Some batches fail with a 400 about the
+  input being invalid. Same code, different documents.
+artifact:
+  type: python
+  content: |
+    from openai import OpenAI
+
+    client = OpenAI()
+    texts = ["Intro paragraph", "", "Pricing section", "   ", "FAQ"]
+    resp = client.embeddings.create(model="text-embedding-3-small", input=texts)
+    print(len(resp.data), "vectors")
+expected:
+  cause: embeddings_empty_input
+  category: request_format

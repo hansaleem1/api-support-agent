@@ -1,0 +1,21 @@
+id: T003
+title: "Batch job dies with 429 a few seconds in"
+customer_message: |
+  Our nightly summarisation job fails almost immediately with RateLimitError. We set
+  max_retries=0 because retries were hiding real errors in our logs.
+artifact:
+  type: python
+  content: |
+    from openai import OpenAI
+
+    client = OpenAI(max_retries=0)
+    resp = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[{"role": "user", "content": "Summarise ticket #4411"}],
+    )
+    print(resp.choices[0].message.content)
+sandbox_env:
+  OPENAI_API_KEY: sk-test-burst-0003
+expected:
+  cause: rate_limit_no_backoff
+  category: rate_limits

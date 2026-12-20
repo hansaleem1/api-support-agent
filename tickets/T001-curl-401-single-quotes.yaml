@@ -1,0 +1,15 @@
+id: T001
+title: "401 Incorrect API key, but the key works in the playground"
+customer_message: |
+  I exported OPENAI_API_KEY in my terminal and echo shows the right key, but every curl
+  call returns 401 "Incorrect API key provided". The same key works in the playground.
+artifact:
+  type: curl
+  content: |
+    curl https://api.openai.com/v1/chat/completions \
+      -H "Content-Type: application/json" \
+      -H 'Authorization: Bearer $OPENAI_API_KEY' \
+      -d '{"model": "gpt-4o-mini", "messages": [{"role": "user", "content": "Hello"}]}'
+expected:
+  cause: auth_env_var_not_expanded
+  category: authentication

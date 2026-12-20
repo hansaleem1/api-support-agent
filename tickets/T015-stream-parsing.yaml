@@ -1,0 +1,25 @@
+id: T015
+title: "JSONDecodeError when streaming"
+customer_message: |
+  We stream responses with a plain HTTP client. The first chunk crashes our parser with
+  JSONDecodeError: Expecting value: line 1 column 1.
+artifact:
+  type: python
+  content: |
+    import json
+    import os
+    import httpx
+
+    payload = {"model": "gpt-4o-mini", "stream": True,
+               "messages": [{"role": "user", "content": "Tell me a short story"}]}
+    headers = {"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"}
+    with httpx.stream("POST", "https://api.openai.com/v1/chat/completions",
+                      json=payload, headers=headers, timeout=30) as resp:
+        for line in resp.iter_lines():
+            if not line:
+                continue
+            chunk = json.loads(line)
+            print(chunk["choices"][0]["delta"].get("content", ""), end="")
+expected:
+  cause: stream_parsing_error
+  category: streaming

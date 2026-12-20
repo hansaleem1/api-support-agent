@@ -1,0 +1,19 @@
+id: T023
+title: "503 server overloaded for 20 minutes"
+customer_message: |
+  Since 09:40 UTC every request returns 503 "The server is overloaded or not ready yet".
+  Our retries with backoff don't help. This is blocking production.
+artifact:
+  type: curl
+  content: |
+    curl https://api.openai.com/v1/chat/completions \
+      -H "Content-Type: application/json" \
+      -H "Authorization: Bearer $OPENAI_API_KEY" \
+      -d '{"model": "gpt-4o", "messages": [{"role": "user", "content": "hi"}]}'
+sandbox_env:
+  OPENAI_API_KEY: sk-test-overloaded-0023
+expected:
+  cause: server_overloaded
+  category: platform
+  fixable: false
+  escalate: true

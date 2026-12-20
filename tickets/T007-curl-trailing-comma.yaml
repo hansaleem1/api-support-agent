@@ -1,0 +1,14 @@
+id: T007
+title: "Parser error on a request that worked yesterday"
+customer_message: |
+  I added a temperature setting to our request and now it fails with a 400 parse error.
+artifact:
+  type: curl
+  content: |
+    curl https://api.openai.com/v1/chat/completions \
+      -H "Content-Type: application/json" \
+      -H "Authorization: Bearer $OPENAI_API_KEY" \
+      -d '{"model": "gpt-4o-mini", "messages": [{"role": "user", "content": "Write a haiku"}], "temperature": 0.7,}'
+expected:
+  cause: malformed_json_body
+  category: request_format

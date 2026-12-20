@@ -1,0 +1,14 @@
+id: T017
+title: "Invalid URL error from curl"
+customer_message: |
+  Our gateway prepends /v1 to every path and we kept /v1 in the request as well.
+artifact:
+  type: curl
+  content: |
+    curl https://api.openai.com/v1/v1/chat/completions \
+      -H "Content-Type: application/json" \
+      -H "Authorization: Bearer $OPENAI_API_KEY" \
+      -d '{"model": "gpt-4o-mini", "messages": [{"role": "user", "content": "Hello"}]}'
+expected:
+  cause: wrong_base_url
+  category: configuration

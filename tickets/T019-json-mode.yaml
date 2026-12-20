@@ -1,0 +1,20 @@
+id: T019
+title: "400 when enabling JSON mode"
+customer_message: |
+  We turned on response_format json_object to get parseable output and immediately got
+  a 400 error mentioning messages.
+artifact:
+  type: python
+  content: |
+    from openai import OpenAI
+
+    client = OpenAI()
+    resp = client.chat.completions.create(
+        model="gpt-4o-mini",
+        response_format={"type": "json_object"},
+        messages=[{"role": "user", "content": "Extract the city and date from: Paris, 3 May"}],
+    )
+    print(resp.choices[0].message.content)
+expected:
+  cause: json_mode_missing_json_word
+  category: parameters

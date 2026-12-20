@@ -1,0 +1,25 @@
+id: T020
+title: "Function calling: tool message must be a response to tool_calls"
+customer_message: |
+  We implemented function calling. The model asks for get_weather, we run it and send
+  the result back, and the second call fails with a 400 about role 'tool'.
+artifact:
+  type: python
+  content: |
+    import json
+    from openai import OpenAI
+
+    client = OpenAI()
+    tools = [{"type": "function", "function": {
+        "name": "get_weather", "description": "Weather for a city",
+        "parameters": {"type": "object", "properties": {"city": {"type": "string"}}}}}]
+    messages = [{"role": "user", "content": "Weather in Paris?"}]
+    first = client.chat.completions.create(model="gpt-4o-mini", messages=messages, tools=tools)
+    for call in first.choices[0].message.tool_calls:
+        messages.append({"role": "tool", "tool_call_id": call.id,
+                         "content": json.dumps({"temp_c": 18})})
+    second = client.chat.completions.create(model="gpt-4o-mini", messages=messages, tools=tools)
+    print(second.choices[0].message.content)
+expected:
+  cause: tool_message_without_tool_call
+  category: tool_calling

@@ -1,0 +1,1034 @@
+{
+  "summary": {
+    "provider": "stub:rules-v1",
+    "tickets": 25,
+    "diagnosis_accuracy": 1.0,
+    "category_accuracy": 1.0,
+    "fix_success_rate": 1.0,
+    "fixable_tickets": 22,
+    "escalation_accuracy": 1.0,
+    "tickets_reproduced": 1.0,
+    "mean_steps": 4.0,
+    "total_seconds": 33.6
+  },
+  "tickets": [
+    {
+      "ticket_id": "T001",
+      "expected_cause": "auth_env_var_not_expanded",
+      "predicted_cause": "auth_env_var_not_expanded",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": true,
+      "fix_expected": true,
+      "fix_verified": true,
+      "escalation_correct": true,
+      "steps": 4,
+      "seconds": 0.31
+    },
+    {
+      "ticket_id": "T002",
+      "expected_cause": "auth_missing_bearer_prefix",
+      "predicted_cause": "auth_missing_bearer_prefix",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": true,
+      "fix_expected": true,
+      "fix_verified": true,
+      "escalation_correct": true,
+      "steps": 4,
+      "seconds": 0.9
+    },
+    {
+      "ticket_id": "T003",
+      "expected_cause": "rate_limit_no_backoff",
+      "predicted_cause": "rate_limit_no_backoff",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": true,
+      "fix_expected": true,
+      "fix_verified": true,
+      "escalation_correct": true,
+      "steps": 4,
+      "seconds": 2.29
+    },
+    {
+      "ticket_id": "T004",
+      "expected_cause": "rate_limit_no_backoff",
+      "predicted_cause": "rate_limit_no_backoff",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": true,
+      "fix_expected": true,
+      "fix_verified": true,
+      "escalation_correct": true,
+      "steps": 4,
+      "seconds": 0.65
+    },
+    {
+      "ticket_id": "T005",
+      "expected_cause": "insufficient_quota",
+      "predicted_cause": "insufficient_quota",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": true,
+      "fix_expected": false,
+      "fix_verified": null,
+      "escalation_correct": true,
+      "steps": 3,
+      "seconds": 0.02
+    },
+    {
+      "ticket_id": "T006",
+      "expected_cause": "malformed_json_body",
+      "predicted_cause": "malformed_json_body",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": true,
+      "fix_expected": true,
+      "fix_verified": true,
+      "escalation_correct": true,
+      "steps": 4,
+      "seconds": 0.32
+    },
+    {
+      "ticket_id": "T007",
+      "expected_cause": "malformed_json_body",
+      "predicted_cause": "malformed_json_body",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": true,
+      "fix_expected": true,
+      "fix_verified": true,
+      "escalation_correct": true,
+      "steps": 4,
+      "seconds": 0.31
+    },
+    {
+      "ticket_id": "T008",
+      "expected_cause": "missing_content_type",
+      "predicted_cause": "missing_content_type",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": true,
+      "fix_expected": true,
+      "fix_verified": true,
+      "escalation_correct": true,
+      "steps": 4,
+      "seconds": 0.32
+    },
+    {
+      "ticket_id": "T009",
+      "expected_cause": "model_not_found",
+      "predicted_cause": "model_not_found",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": true,
+      "fix_expected": true,
+      "fix_verified": true,
+      "escalation_correct": true,
+      "steps": 5,
+      "seconds": 2.27
+    },
+    {
+      "ticket_id": "T010",
+      "expected_cause": "model_not_found",
+      "predicted_cause": "model_not_found",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": true,
+      "fix_expected": true,
+      "fix_verified": true,
+      "escalation_correct": true,
+      "steps": 5,
+      "seconds": 0.31
+    },
+    {
+      "ticket_id": "T011",
+      "expected_cause": "unsupported_parameter",
+      "predicted_cause": "unsupported_parameter",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": true,
+      "fix_expected": true,
+      "fix_verified": true,
+      "escalation_correct": true,
+      "steps": 4,
+      "seconds": 2.25
+    },
+    {
+      "ticket_id": "T012",
+      "expected_cause": "invalid_parameter_value",
+      "predicted_cause": "invalid_parameter_value",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": true,
+      "fix_expected": true,
+      "fix_verified": true,
+      "escalation_correct": true,
+      "steps": 4,
+      "seconds": 0.3
+    },
+    {
+      "ticket_id": "T013",
+      "expected_cause": "context_length_exceeded",
+      "predicted_cause": "context_length_exceeded",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": true,
+      "fix_expected": true,
+      "fix_verified": true,
+      "escalation_correct": true,
+      "steps": 4,
+      "seconds": 2.64
+    },
+    {
+      "ticket_id": "T014",
+      "expected_cause": "client_timeout_too_low",
+      "predicted_cause": "client_timeout_too_low",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": true,
+      "fix_expected": true,
+      "fix_verified": true,
+      "escalation_correct": true,
+      "steps": 4,
+      "seconds": 7.83
+    },
+    {
+      "ticket_id": "T015",
+      "expected_cause": "stream_parsing_error",
+      "predicted_cause": "stream_parsing_error",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": true,
+      "fix_expected": true,
+      "fix_verified": true,
+      "escalation_correct": true,
+      "steps": 4,
+      "seconds": 0.44
+    },
+    {
+      "ticket_id": "T016",
+      "expected_cause": "wrong_base_url",
+      "predicted_cause": "wrong_base_url",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": true,
+      "fix_expected": true,
+      "fix_verified": true,
+      "escalation_correct": true,
+      "steps": 4,
+      "seconds": 1.63
+    },
+    {
+      "ticket_id": "T017",
+      "expected_cause": "wrong_base_url",
+      "predicted_cause": "wrong_base_url",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": true,
+      "fix_expected": true,
+      "fix_verified": true,
+      "escalation_correct": true,
+      "steps": 4,
+      "seconds": 0.31
+    },
+    {
+      "ticket_id": "T018",
+      "expected_cause": "sdk_version_mismatch",
+      "predicted_cause": "sdk_version_mismatch",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": true,
+      "fix_expected": true,
+      "fix_verified": true,
+      "escalation_correct": true,
+      "steps": 4,
+      "seconds": 1.65
+    },
+    {
+      "ticket_id": "T019",
+      "expected_cause": "json_mode_missing_json_word",
+      "predicted_cause": "json_mode_missing_json_word",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": true,
+      "fix_expected": true,
+      "fix_verified": true,
+      "escalation_correct": true,
+      "steps": 4,
+      "seconds": 2.0
+    },
+    {
+      "ticket_id": "T020",
+      "expected_cause": "tool_message_without_tool_call",
+      "predicted_cause": "tool_message_without_tool_call",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": true,
+      "fix_expected": true,
+      "fix_verified": true,
+      "escalation_correct": true,
+      "steps": 4,
+      "seconds": 2.42
+    },
+    {
+      "ticket_id": "T021",
+      "expected_cause": "embeddings_empty_input",
+      "predicted_cause": "embeddings_empty_input",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": true,
+      "fix_expected": true,
+      "fix_verified": true,
+      "escalation_correct": true,
+      "steps": 4,
+      "seconds": 1.27
+    },
+    {
+      "ticket_id": "T022",
+      "expected_cause": "invalid_message_role",
+      "predicted_cause": "invalid_message_role",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": true,
+      "fix_expected": true,
+      "fix_verified": true,
+      "escalation_correct": true,
+      "steps": 4,
+      "seconds": 0.3
+    },
+    {
+      "ticket_id": "T023",
+      "expected_cause": "server_overloaded",
+      "predicted_cause": "server_overloaded",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": true,
+      "fix_expected": false,
+      "fix_verified": null,
+      "escalation_correct": true,
+      "steps": 3,
+      "seconds": 0.01
+    },
+    {
+      "ticket_id": "T024",
+      "expected_cause": "auth_invalid_or_revoked_key",
+      "predicted_cause": "auth_invalid_or_revoked_key",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": null,
+      "fix_expected": false,
+      "fix_verified": null,
+      "escalation_correct": true,
+      "steps": 2,
+      "seconds": 0.0
+    },
+    {
+      "ticket_id": "T025",
+      "expected_cause": "model_not_found",
+      "predicted_cause": "model_not_found",
+      "cause_correct": true,
+      "category_correct": true,
+      "ticket_reproduces": true,
+      "fix_expected": true,
+      "fix_verified": true,
+      "escalation_correct": true,
+      "steps": 6,
+      "seconds": 2.83
+    }
+  ],
+  "diagnoses": [
+    {
+      "ticket_id": "T001",
+      "cause": "auth_env_var_not_expanded",
+      "category": "authentication",
+      "confidence": 0.95,
+      "summary": "API key env var sent literally (single-quoted in the shell).",
+      "evidence": [
+        "HTTP status 401 (invalid_api_key)",
+        "Error message: Incorrect API key provided: $OPENAI_********_KEY. You can find your API key at https://platform.openai.com/account/api-keys.",
+        "The key reached the API as the literal text $OPENAI_API_KEY; the shell did not expand it because it was in single quotes.",
+        "Sandbox before fix: HTTP 401: Incorrect API key provided: $OPENAI_********_KEY. You can find your API key at https://platform.openai.com/account/api-keys.",
+        "Sandbox after fix: success (status 200)",
+        "Mock x-request-id: req_mock_000002"
+      ],
+      "fix": "Use double quotes around the Authorization header so the shell expands $OPENAI_API_KEY, or export the variable first and check with `echo`.",
+      "fixed_artifact": "curl https://api.openai.com/v1/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer $OPENAI_API_KEY\" \\\n  -d '{\"model\": \"gpt-4o-mini\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}]}'",
+      "escalate": false,
+      "escalation_details": [],
+      "reproduced": true,
+      "fix_verified": true,
+      "steps": 4,
+      "tool_calls": [
+        "replay_http",
+        "lookup_error_catalog",
+        "verify_fix",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    },
+    {
+      "ticket_id": "T002",
+      "cause": "auth_missing_bearer_prefix",
+      "category": "authentication",
+      "confidence": 0.85,
+      "summary": "Authorization header without the 'Bearer ' scheme.",
+      "evidence": [
+        "HTTP status 401",
+        "Last line of traceback: For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401",
+        "The Authorization header is not in the form 'Bearer <key>'.",
+        "Sandbox before fix: For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401",
+        "Sandbox after fix: success (exit 0)"
+      ],
+      "fix": "Send `Authorization: Bearer <key>`; the scheme word is required.",
+      "fixed_artifact": "import os\nimport httpx\n\nAPI_KEY = os.environ[\"OPENAI_API_KEY\"]\nresp = httpx.post(\n    \"https://api.openai.com/v1/chat/completions\",\n    headers={\"Authorization\": f\"Bearer {API_KEY}\", \"Content-Type\": \"application/json\"},\n    json={\"model\": \"gpt-4o-mini\", \"messages\": [{\"role\": \"user\", \"content\": \"ping\"}]},\n    timeout=30,\n)\nresp.raise_for_status()\nprint(resp.json()[\"choices\"][0][\"message\"][\"content\"])",
+      "escalate": false,
+      "escalation_details": [],
+      "reproduced": true,
+      "fix_verified": true,
+      "steps": 4,
+      "tool_calls": [
+        "run_python",
+        "lookup_error_catalog",
+        "verify_fix",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    },
+    {
+      "ticket_id": "T003",
+      "cause": "rate_limit_no_backoff",
+      "category": "rate_limits",
+      "confidence": 0.85,
+      "summary": "Rate limit hit and the client does not retry with backoff.",
+      "evidence": [
+        "HTTP status 429",
+        "Last line of traceback: openai.RateLimitError: Error code: 429 - Rate limit reached for gpt-4o-mini in organization org-test on requests per min (RPM): Limit 3, Used 3, Requested 1. Please try again in 20ms.",
+        "Sandbox before fix: openai.RateLimitError: Error code: 429 - Rate limit reached for gpt-4o-mini in organization org-test on requests per min (RPM): Limit 3, Used 3, Requested 1. Please try again in 20ms.",
+        "Sandbox after fix: success (exit 0)"
+      ],
+      "fix": "Retry 429s with exponential backoff and jitter, honour `retry-after`, and keep SDK retries on (`max_retries`). For curl use `--retry 5`.",
+      "fixed_artifact": "from openai import OpenAI\n\nclient = OpenAI(max_retries=5)\nresp = client.chat.completions.create(\n    model=\"gpt-4o-mini\",\n    messages=[{\"role\": \"user\", \"content\": \"Summarise ticket #4411\"}],\n)\nprint(resp.choices[0].message.content)",
+      "escalate": false,
+      "escalation_details": [],
+      "reproduced": true,
+      "fix_verified": true,
+      "steps": 4,
+      "tool_calls": [
+        "run_python",
+        "lookup_error_catalog",
+        "verify_fix",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    },
+    {
+      "ticket_id": "T004",
+      "cause": "rate_limit_no_backoff",
+      "category": "rate_limits",
+      "confidence": 0.85,
+      "summary": "Rate limit hit and the client does not retry with backoff.",
+      "evidence": [
+        "HTTP status 429 (rate_limit_exceeded)",
+        "Error message: Rate limit reached for gpt-4o-mini in organization org-test on requests per min (RPM): Limit 3, Used 3, Requested 1. Please try again in 20ms.",
+        "Sandbox before fix: HTTP 429: Rate limit reached for gpt-4o-mini in organization org-test on requests per min (RPM): Limit 3, Used 3, Requested 1. Please try again in 20ms.",
+        "Sandbox after fix: success (status 200)",
+        "Mock x-request-id: req_mock_000021"
+      ],
+      "fix": "Retry 429s with exponential backoff and jitter, honour `retry-after`, and keep SDK retries on (`max_retries`). For curl use `--retry 5`.",
+      "fixed_artifact": "curl --retry 5 -s https://api.openai.com/v1/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer $OPENAI_API_KEY\" \\\n  -d '{\"model\": \"gpt-4o-mini\", \"messages\": [{\"role\": \"user\", \"content\": \"Classify: refund request\"}]}'",
+      "escalate": false,
+      "escalation_details": [],
+      "reproduced": true,
+      "fix_verified": true,
+      "steps": 4,
+      "tool_calls": [
+        "replay_http",
+        "lookup_error_catalog",
+        "verify_fix",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    },
+    {
+      "ticket_id": "T005",
+      "cause": "insufficient_quota",
+      "category": "billing",
+      "confidence": 0.95,
+      "summary": "Account or project out of quota / credits.",
+      "evidence": [
+        "HTTP status 429 (insufficient_quota)",
+        "Error message: You exceeded your current quota, please check your plan and billing details.",
+        "Mock x-request-id: req_mock_000030"
+      ],
+      "fix": "This is billing, not rate limiting: add credits or raise the project's budget, then wait a few minutes. Retrying will not help.",
+      "fixed_artifact": null,
+      "escalate": false,
+      "escalation_details": [],
+      "reproduced": true,
+      "fix_verified": null,
+      "steps": 3,
+      "tool_calls": [
+        "replay_http",
+        "lookup_error_catalog",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    },
+    {
+      "ticket_id": "T006",
+      "cause": "malformed_json_body",
+      "category": "request_format",
+      "confidence": 0.9,
+      "summary": "Request body is not valid JSON.",
+      "evidence": [
+        "HTTP status 400 (invalid_request_error)",
+        "Error message: We could not parse the JSON body of your request. (HINT: This likely means you aren't using your HTTP library correctly. The API expects a JSON payload, but what was sent was not valid JSON. Parser error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).)",
+        "Sandbox before fix: HTTP 400: We could not parse the JSON body of your request. (HINT: This likely means you aren't using your HTTP library correctly. The API expects a JSON payload, but wha",
+        "Sandbox after fix: success (status 200)",
+        "Mock x-request-id: req_mock_000032"
+      ],
+      "fix": "Send strict JSON: double-quoted keys and strings, no trailing commas. Build the body with a JSON library rather than string formatting.",
+      "fixed_artifact": "curl https://api.openai.com/v1/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer $OPENAI_API_KEY\" \\\n  -d '{\"model\": \"gpt-4o-mini\", \"messages\": [{\"role\": \"user\", \"content\": \"Translate to French: good morning\"}], \"stream\": false}'",
+      "escalate": false,
+      "escalation_details": [],
+      "reproduced": true,
+      "fix_verified": true,
+      "steps": 4,
+      "tool_calls": [
+        "replay_http",
+        "lookup_error_catalog",
+        "verify_fix",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    },
+    {
+      "ticket_id": "T007",
+      "cause": "malformed_json_body",
+      "category": "request_format",
+      "confidence": 0.9,
+      "summary": "Request body is not valid JSON.",
+      "evidence": [
+        "HTTP status 400 (invalid_request_error)",
+        "Error message: We could not parse the JSON body of your request. (HINT: This likely means you aren't using your HTTP library correctly. The API expects a JSON payload, but what was sent was not valid JSON. Parser error: Expecting property name enclosed in double quotes: line 1 column 105 (char 104).)",
+        "Sandbox before fix: HTTP 400: We could not parse the JSON body of your request. (HINT: This likely means you aren't using your HTTP library correctly. The API expects a JSON payload, but wha",
+        "Sandbox after fix: success (status 200)",
+        "Mock x-request-id: req_mock_000037"
+      ],
+      "fix": "Send strict JSON: double-quoted keys and strings, no trailing commas. Build the body with a JSON library rather than string formatting.",
+      "fixed_artifact": "curl https://api.openai.com/v1/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer $OPENAI_API_KEY\" \\\n  -d '{\"model\": \"gpt-4o-mini\", \"messages\": [{\"role\": \"user\", \"content\": \"Write a haiku\"}], \"temperature\": 0.7}'",
+      "escalate": false,
+      "escalation_details": [],
+      "reproduced": true,
+      "fix_verified": true,
+      "steps": 4,
+      "tool_calls": [
+        "replay_http",
+        "lookup_error_catalog",
+        "verify_fix",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    },
+    {
+      "ticket_id": "T008",
+      "cause": "missing_content_type",
+      "category": "request_format",
+      "confidence": 0.9,
+      "summary": "JSON body sent without Content-Type: application/json.",
+      "evidence": [
+        "HTTP status 400 (invalid_request_error)",
+        "Error message: We could not parse the JSON body of your request. (HINT: This likely means you aren't using your HTTP library correctly. The API expects a JSON payload, but what was sent was not valid JSON. Received Content-Type: application/x-www-form-urlencoded; expected application/json.)",
+        "Body was sent as application/x-www-form-urlencoded.",
+        "Sandbox before fix: HTTP 400: We could not parse the JSON body of your request. (HINT: This likely means you aren't using your HTTP library correctly. The API expects a JSON payload, but wha",
+        "Sandbox after fix: success (status 200)",
+        "Mock x-request-id: req_mock_000042"
+      ],
+      "fix": "Add `-H \"Content-Type: application/json\"` (curl -d defaults to form encoding) or use `curl --json`.",
+      "fixed_artifact": "curl -H \"Content-Type: application/json\" https://api.openai.com/v1/chat/completions \\\n  -H \"Authorization: Bearer $OPENAI_API_KEY\" \\\n  -d '{\"model\": \"gpt-4o-mini\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}]}'",
+      "escalate": false,
+      "escalation_details": [],
+      "reproduced": true,
+      "fix_verified": true,
+      "steps": 4,
+      "tool_calls": [
+        "replay_http",
+        "lookup_error_catalog",
+        "verify_fix",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    },
+    {
+      "ticket_id": "T009",
+      "cause": "model_not_found",
+      "category": "models",
+      "confidence": 0.9,
+      "summary": "Model name misspelt, retired or not available to this project.",
+      "evidence": [
+        "HTTP status 404",
+        "Last line of traceback: openai.NotFoundError: Error code: 404 - The model `gpt4o-mini` does not exist or you do not have access to it.",
+        "Sandbox before fix: openai.NotFoundError: Error code: 404 - The model `gpt4o-mini` does not exist or you do not have access to it.",
+        "Sandbox after fix: success (exit 0)"
+      ],
+      "fix": "Use an exact model ID from GET /v1/models; check spelling and whether the project has access.",
+      "fixed_artifact": "from openai import OpenAI\n\nclient = OpenAI()\nresp = client.chat.completions.create(\n    model=\"gpt-4o-mini\",\n    messages=[{\"role\": \"user\", \"content\": \"Hello\"}],\n)\nprint(resp.choices[0].message.content)",
+      "escalate": false,
+      "escalation_details": [],
+      "reproduced": true,
+      "fix_verified": true,
+      "steps": 5,
+      "tool_calls": [
+        "run_python",
+        "lookup_error_catalog",
+        "list_models",
+        "verify_fix",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    },
+    {
+      "ticket_id": "T010",
+      "cause": "model_not_found",
+      "category": "models",
+      "confidence": 0.9,
+      "summary": "Model name misspelt, retired or not available to this project.",
+      "evidence": [
+        "HTTP status 404 (model_not_found)",
+        "Error message: The model `mistral-large` does not exist or you do not have access to it.",
+        "Sandbox before fix: HTTP 404: The model `mistral-large` does not exist or you do not have access to it.",
+        "Sandbox after fix: success (status 200)",
+        "Mock x-request-id: req_mock_000053"
+      ],
+      "fix": "Use an exact model ID from GET /v1/models; check spelling and whether the project has access.",
+      "fixed_artifact": "curl https://api.mistral.ai/v1/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer $MISTRAL_API_KEY\" \\\n  -d '{\"model\": \"mistral-large-latest\", \"messages\": [{\"role\": \"user\", \"content\": \"Bonjour\"}]}'",
+      "escalate": false,
+      "escalation_details": [],
+      "reproduced": true,
+      "fix_verified": true,
+      "steps": 5,
+      "tool_calls": [
+        "replay_http",
+        "lookup_error_catalog",
+        "list_models",
+        "verify_fix",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    },
+    {
+      "ticket_id": "T011",
+      "cause": "unsupported_parameter",
+      "category": "parameters",
+      "confidence": 0.9,
+      "summary": "Parameter not supported by this model (e.g. max_tokens on reasoning models).",
+      "evidence": [
+        "HTTP status 400",
+        "Last line of traceback: openai.BadRequestError: Error code: 400 - Unsupported parameter: 'max_tokens' is not supported with this model. Use 'max_completion_tokens' instead.",
+        "Sandbox before fix: openai.BadRequestError: Error code: 400 - Unsupported parameter: 'max_tokens' is not supported with this model. Use 'max_completion_tokens' instead.",
+        "Sandbox after fix: success (exit 0)"
+      ],
+      "fix": "Use `max_completion_tokens` with reasoning models; drop parameters the model does not support.",
+      "fixed_artifact": "from openai import OpenAI\n\nclient = OpenAI()\nresp = client.chat.completions.create(\n    model=\"o3-mini\",\n    max_completion_tokens=500,\n    messages=[{\"role\": \"user\", \"content\": \"Plan a 3-step database migration\"}],\n)\nprint(resp.choices[0].message.content)",
+      "escalate": false,
+      "escalation_details": [],
+      "reproduced": true,
+      "fix_verified": true,
+      "steps": 4,
+      "tool_calls": [
+        "run_python",
+        "lookup_error_catalog",
+        "verify_fix",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    },
+    {
+      "ticket_id": "T012",
+      "cause": "invalid_parameter_value",
+      "category": "parameters",
+      "confidence": 0.9,
+      "summary": "Parameter value outside the allowed range.",
+      "evidence": [
+        "HTTP status 400 (decimal_above_max_value)",
+        "Error message: Invalid 'temperature': decimal above maximum value. Expected a value <= 2, but got 3 instead.",
+        "Sandbox before fix: HTTP 400: Invalid 'temperature': decimal above maximum value. Expected a value <= 2, but got 3 instead.",
+        "Sandbox after fix: success (status 200)",
+        "Mock x-request-id: req_mock_000064"
+      ],
+      "fix": "Keep values in range (temperature 0\u20132, top_p 0\u20131).",
+      "fixed_artifact": "curl https://api.openai.com/v1/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer $OPENAI_API_KEY\" \\\n  -d '{\"model\": \"gpt-4o\", \"temperature\": 1.0, \"messages\": [{\"role\": \"user\", \"content\": \"Brainstorm product names\"}]}'",
+      "escalate": false,
+      "escalation_details": [],
+      "reproduced": true,
+      "fix_verified": true,
+      "steps": 4,
+      "tool_calls": [
+        "replay_http",
+        "lookup_error_catalog",
+        "verify_fix",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    },
+    {
+      "ticket_id": "T013",
+      "cause": "context_length_exceeded",
+      "category": "limits",
+      "confidence": 0.95,
+      "summary": "Prompt plus requested output is larger than the context window.",
+      "evidence": [
+        "HTTP status 400",
+        "Last line of traceback: openai.BadRequestError: Error code: 400 - This model's maximum context length is 128000 tokens. However, you requested 161511 tokens (161255 in the messages, 256 in the completion). Please reduce the length of the messages or completion.",
+        "Sandbox before fix: openai.BadRequestError: Error code: 400 - This model's maximum context length is 128000 tokens. However, you requested 161511 tokens (161255 in the messages, 256 in the completion). Please reduce the length of the messages or completion.",
+        "Sandbox after fix: success (exit 0)"
+      ],
+      "fix": "Count tokens before sending; truncate, chunk and summarise, or use a model with a larger context window. Lower max_tokens if output is the problem.",
+      "fixed_artifact": "from openai import OpenAI\n\nclient = OpenAI()\ndocument = \"Revenue grew in every region this quarter. \" * 15000  # text from the PDF loader\ndocument = document[:200_000]  # ~50k tokens: fits the context window (better: chunk + summarise)\nresp = client.chat.completions.create(\n    model=\"gpt-4o-mini\",\n    messages=[{\"role\": \"user\", \"content\": \"Summarise this report:\\n\" + document}],\n)\nprint(resp.choices[0].message.content)",
+      "escalate": false,
+      "escalation_details": [],
+      "reproduced": true,
+      "fix_verified": true,
+      "steps": 4,
+      "tool_calls": [
+        "run_python",
+        "lookup_error_catalog",
+        "verify_fix",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    },
+    {
+      "ticket_id": "T014",
+      "cause": "client_timeout_too_low",
+      "category": "timeouts",
+      "confidence": 0.85,
+      "summary": "Client timeout shorter than generation time.",
+      "evidence": [
+        "Last line of traceback: openai.APITimeoutError: Request timed out.",
+        "The client gave up before the response.",
+        "Sandbox before fix: openai.APITimeoutError: Request timed out.",
+        "Sandbox after fix: success (exit 0)"
+      ],
+      "fix": "Raise the client timeout for long outputs (60s+), or stream the response so tokens arrive before the timeout.",
+      "fixed_artifact": "from openai import OpenAI\n\nclient = OpenAI(timeout=60, max_retries=0)\nresp = client.chat.completions.create(\n    model=\"gpt-4o-mini\",\n    max_tokens=4000,\n    messages=[{\"role\": \"user\", \"content\": \"Write a detailed incident report template\"}],\n)\nprint(resp.choices[0].message.content[:80])",
+      "escalate": false,
+      "escalation_details": [],
+      "reproduced": true,
+      "fix_verified": true,
+      "steps": 4,
+      "tool_calls": [
+        "run_python",
+        "lookup_error_catalog",
+        "verify_fix",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    },
+    {
+      "ticket_id": "T015",
+      "cause": "stream_parsing_error",
+      "category": "streaming",
+      "confidence": 0.85,
+      "summary": "Client parses SSE lines as JSON without the 'data: ' prefix or [DONE].",
+      "evidence": [
+        "Last line of traceback: json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+        "JSON decoding failed while reading a streamed response.",
+        "Sandbox before fix: json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+        "Sandbox after fix: success (exit 0)"
+      ],
+      "fix": "Strip the `data: ` prefix, skip blank lines and stop at `data: [DONE]`, or let the SDK iterate the stream for you.",
+      "fixed_artifact": "import json\nimport os\nimport httpx\n\npayload = {\"model\": \"gpt-4o-mini\", \"stream\": True,\n           \"messages\": [{\"role\": \"user\", \"content\": \"Tell me a short story\"}]}\nheaders = {\"Authorization\": f\"Bearer {os.environ['OPENAI_API_KEY']}\"}\nwith httpx.stream(\"POST\", \"https://api.openai.com/v1/chat/completions\",\n                  json=payload, headers=headers, timeout=30) as resp:\n    for line in resp.iter_lines():\n        if not line:\n            continue\n        line = line.removeprefix(\"data: \")  # SSE lines start with \"data: \"\n        if line == \"[DONE]\":  # end-of-stream sentinel, not JSON\n            break\n        chunk = json.loads(line)\n        print(chunk[\"choices\"][0][\"delta\"].get(\"content\", \"\"), end=\"\")",
+      "escalate": false,
+      "escalation_details": [],
+      "reproduced": true,
+      "fix_verified": true,
+      "steps": 4,
+      "tool_calls": [
+        "run_python",
+        "lookup_error_catalog",
+        "verify_fix",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    },
+    {
+      "ticket_id": "T016",
+      "cause": "wrong_base_url",
+      "category": "configuration",
+      "confidence": 0.9,
+      "summary": "Base URL missing or duplicating /v1, or pointing at the wrong host.",
+      "evidence": [
+        "HTTP status 404",
+        "Last line of traceback: openai.NotFoundError: Error code: 404 - Invalid URL (POST /chat/completions)",
+        "The request path is not a valid API route.",
+        "Sandbox before fix: openai.NotFoundError: Error code: 404 - Invalid URL (POST /chat/completions)",
+        "Sandbox after fix: success (exit 0)"
+      ],
+      "fix": "Base URL must be `https://api.openai.com/v1` (SDKs append the endpoint path).",
+      "fixed_artifact": "from openai import OpenAI\n\nclient = OpenAI(base_url=\"https://api.openai.com/v1\")\nresp = client.chat.completions.create(\n    model=\"gpt-4o-mini\",\n    messages=[{\"role\": \"user\", \"content\": \"Hello\"}],\n)\nprint(resp.choices[0].message.content)",
+      "escalate": false,
+      "escalation_details": [],
+      "reproduced": true,
+      "fix_verified": true,
+      "steps": 4,
+      "tool_calls": [
+        "run_python",
+        "lookup_error_catalog",
+        "verify_fix",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    },
+    {
+      "ticket_id": "T017",
+      "cause": "wrong_base_url",
+      "category": "configuration",
+      "confidence": 0.9,
+      "summary": "Base URL missing or duplicating /v1, or pointing at the wrong host.",
+      "evidence": [
+        "HTTP status 404 (invalid_request_error)",
+        "Error message: Invalid URL (POST /v1/v1/chat/completions)",
+        "The request path is not a valid API route.",
+        "Sandbox before fix: HTTP 404: Invalid URL (POST /v1/v1/chat/completions)",
+        "Sandbox after fix: success (status 200)",
+        "Mock x-request-id: req_mock_000089"
+      ],
+      "fix": "Base URL must be `https://api.openai.com/v1` (SDKs append the endpoint path).",
+      "fixed_artifact": "curl https://api.openai.com/v1/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer $OPENAI_API_KEY\" \\\n  -d '{\"model\": \"gpt-4o-mini\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}]}'",
+      "escalate": false,
+      "escalation_details": [],
+      "reproduced": true,
+      "fix_verified": true,
+      "steps": 4,
+      "tool_calls": [
+        "replay_http",
+        "lookup_error_catalog",
+        "verify_fix",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    },
+    {
+      "ticket_id": "T018",
+      "cause": "sdk_version_mismatch",
+      "category": "sdk",
+      "confidence": 0.95,
+      "summary": "Pre-1.0 SDK code (openai.ChatCompletion) running on SDK >= 1.0.",
+      "evidence": [
+        "Last line of traceback: A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742",
+        "Code uses the pre-1.0 module API (openai.ChatCompletion).",
+        "Sandbox before fix: A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742",
+        "Sandbox after fix: success (exit 0)"
+      ],
+      "fix": "Migrate to the client interface: `client = OpenAI()` then `client.chat.completions.create(...)`, and read attributes (`resp.choices[0].message.content`). Or pin `openai<1` short-term.",
+      "fixed_artifact": "import openai\n\nresponse = openai.chat.completions.create(\n    model=\"gpt-4o-mini\",\n    messages=[{\"role\": \"user\", \"content\": \"Hello\"}],\n)\nprint(response.choices[0].message.content)",
+      "escalate": false,
+      "escalation_details": [],
+      "reproduced": true,
+      "fix_verified": true,
+      "steps": 4,
+      "tool_calls": [
+        "run_python",
+        "lookup_error_catalog",
+        "verify_fix",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    },
+    {
+      "ticket_id": "T019",
+      "cause": "json_mode_missing_json_word",
+      "category": "parameters",
+      "confidence": 0.95,
+      "summary": "JSON mode used without asking for JSON in the messages.",
+      "evidence": [
+        "HTTP status 400",
+        "Last line of traceback: openai.BadRequestError: Error code: 400 - 'messages' must contain the word 'json' in some form, to use 'response_format' of type 'json_object'.",
+        "Sandbox before fix: openai.BadRequestError: Error code: 400 - 'messages' must contain the word 'json' in some form, to use 'response_format' of type 'json_object'.",
+        "Sandbox after fix: success (exit 0)"
+      ],
+      "fix": "Tell the model to answer in JSON in a system or user message when using `response_format={\"type\": \"json_object\"}`; or use structured outputs.",
+      "fixed_artifact": "from openai import OpenAI\n\nclient = OpenAI()\nresp = client.chat.completions.create(\n    model=\"gpt-4o-mini\",\n    response_format={\"type\": \"json_object\"},\n    messages=[{\"role\": \"system\", \"content\": \"Reply with a JSON object.\"}, {\"role\": \"user\", \"content\": \"Extract the city and date from: Paris, 3 May\"}],\n)\nprint(resp.choices[0].message.content)",
+      "escalate": false,
+      "escalation_details": [],
+      "reproduced": true,
+      "fix_verified": true,
+      "steps": 4,
+      "tool_calls": [
+        "run_python",
+        "lookup_error_catalog",
+        "verify_fix",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    },
+    {
+      "ticket_id": "T020",
+      "cause": "tool_message_without_tool_call",
+      "category": "tool_calling",
+      "confidence": 0.9,
+      "summary": "Tool result sent without the assistant message that requested it.",
+      "evidence": [
+        "HTTP status 400",
+        "Last line of traceback: openai.BadRequestError: Error code: 400 - Invalid parameter: messages with role 'tool' must be a response to a preceeding message with 'tool_calls'.",
+        "Sandbox before fix: openai.BadRequestError: Error code: 400 - Invalid parameter: messages with role 'tool' must be a response to a preceeding message with 'tool_calls'.",
+        "Sandbox after fix: success (exit 0)"
+      ],
+      "fix": "Append the assistant message that holds `tool_calls` to the history before the `role: tool` results, and echo each `tool_call_id`.",
+      "fixed_artifact": "import json\nfrom openai import OpenAI\n\nclient = OpenAI()\ntools = [{\"type\": \"function\", \"function\": {\n    \"name\": \"get_weather\", \"description\": \"Weather for a city\",\n    \"parameters\": {\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\"}}}}}]\nmessages = [{\"role\": \"user\", \"content\": \"Weather in Paris?\"}]\nfirst = client.chat.completions.create(model=\"gpt-4o-mini\", messages=messages, tools=tools)\nmessages.append(first.choices[0].message)  # the assistant turn that holds tool_calls\nfor call in first.choices[0].message.tool_calls:\n    messages.append({\"role\": \"tool\", \"tool_call_id\": call.id,\n                     \"content\": json.dumps({\"temp_c\": 18})})\nsecond = client.chat.completions.create(model=\"gpt-4o-mini\", messages=messages, tools=tools)\nprint(second.choices[0].message.content)",
+      "escalate": false,
+      "escalation_details": [],
+      "reproduced": true,
+      "fix_verified": true,
+      "steps": 4,
+      "tool_calls": [
+        "run_python",
+        "lookup_error_catalog",
+        "verify_fix",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    },
+    {
+      "ticket_id": "T021",
+      "cause": "embeddings_empty_input",
+      "category": "request_format",
+      "confidence": 0.9,
+      "summary": "Empty string in an embeddings batch.",
+      "evidence": [
+        "HTTP status 400",
+        "Last line of traceback: openai.BadRequestError: Error code: 400 - '$.input[1]' is invalid. Please check the API reference: the input must not be an empty string.",
+        "Sandbox before fix: openai.BadRequestError: Error code: 400 - '$.input[1]' is invalid. Please check the API reference: the input must not be an empty string.",
+        "Sandbox after fix: success (exit 0)"
+      ],
+      "fix": "Filter out empty or whitespace-only strings before calling embeddings, and keep track of indexes.",
+      "fixed_artifact": "from openai import OpenAI\n\nclient = OpenAI()\ntexts = [\"Intro paragraph\", \"\", \"Pricing section\", \"   \", \"FAQ\"]\nresp = client.embeddings.create(model=\"text-embedding-3-small\", input=[t for t in texts if t.strip()])\nprint(len(resp.data), \"vectors\")",
+      "escalate": false,
+      "escalation_details": [],
+      "reproduced": true,
+      "fix_verified": true,
+      "steps": 4,
+      "tool_calls": [
+        "run_python",
+        "lookup_error_catalog",
+        "verify_fix",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    },
+    {
+      "ticket_id": "T022",
+      "cause": "invalid_message_role",
+      "category": "request_format",
+      "confidence": 0.9,
+      "summary": "Unknown message role (e.g. 'bot', 'human').",
+      "evidence": [
+        "HTTP status 400 (invalid_value)",
+        "Error message: Invalid value: 'bot'. Supported values are: 'system', 'assistant', 'user', 'tool', and 'developer'.",
+        "Sandbox before fix: HTTP 400: Invalid value: 'bot'. Supported values are: 'system', 'assistant', 'user', 'tool', and 'developer'.",
+        "Sandbox after fix: success (status 200)",
+        "Mock x-request-id: req_mock_000116"
+      ],
+      "fix": "Use one of system, developer, user, assistant or tool; map roles from other frameworks before sending.",
+      "fixed_artifact": "curl https://api.openai.com/v1/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer $OPENAI_API_KEY\" \\\n  -d '{\"model\": \"gpt-4o-mini\", \"messages\": [{\"role\": \"user\", \"content\": \"Hi\"}, {\"role\": \"assistant\", \"content\": \"Hello! How can I help?\"}, {\"role\": \"user\", \"content\": \"Track my order\"}]}'",
+      "escalate": false,
+      "escalation_details": [],
+      "reproduced": true,
+      "fix_verified": true,
+      "steps": 4,
+      "tool_calls": [
+        "replay_http",
+        "lookup_error_catalog",
+        "verify_fix",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    },
+    {
+      "ticket_id": "T023",
+      "cause": "server_overloaded",
+      "category": "platform",
+      "confidence": 0.75,
+      "summary": "Provider-side 5xx / overload.",
+      "evidence": [
+        "HTTP status 503 (server_overloaded)",
+        "Error message: The server is overloaded or not ready yet.",
+        "Mock x-request-id: req_mock_000121"
+      ],
+      "fix": "Retry with backoff; if errors continue past a few minutes, escalate with request IDs and timestamps.",
+      "fixed_artifact": null,
+      "escalate": true,
+      "escalation_details": [
+        "x-request-id values of failing calls",
+        "UTC timestamps and time window",
+        "model and endpoint",
+        "error rate (failed / total) and whether retries succeed",
+        "organization / project ID (not the key)",
+        "region or network path if known"
+      ],
+      "reproduced": true,
+      "fix_verified": null,
+      "steps": 3,
+      "tool_calls": [
+        "replay_http",
+        "lookup_error_catalog",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    },
+    {
+      "ticket_id": "T024",
+      "cause": "auth_invalid_or_revoked_key",
+      "category": "authentication",
+      "confidence": 0.8,
+      "summary": "Key is wrong, revoked or from another project.",
+      "evidence": [
+        "HTTP status 401"
+      ],
+      "fix": "Create a new key in the dashboard, check it belongs to the right project, and reload it in the app's secret store.",
+      "fixed_artifact": null,
+      "escalate": false,
+      "escalation_details": [],
+      "reproduced": null,
+      "fix_verified": null,
+      "steps": 2,
+      "tool_calls": [
+        "lookup_error_catalog",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    },
+    {
+      "ticket_id": "T025",
+      "cause": "model_not_found",
+      "category": "models",
+      "confidence": 0.9,
+      "summary": "Model name misspelt, retired or not available to this project.",
+      "evidence": [
+        "HTTP status 404",
+        "Last line of traceback: openai.NotFoundError: Error code: 404 - The model `o3mini` does not exist or you do not have access to it.",
+        "Sandbox before fix: openai.NotFoundError: Error code: 404 - The model `o3mini` does not exist or you do not have access to it.",
+        "Sandbox after fix: success (exit 0)"
+      ],
+      "fix": "Use an exact model ID from GET /v1/models; check spelling and whether the project has access.",
+      "fixed_artifact": "from openai import OpenAI\n\nclient = OpenAI()\nresp = client.chat.completions.create(\n    model=\"o3-mini\",\n    max_completion_tokens=800,\n    messages=[{\"role\": \"user\", \"content\": \"Review this SQL for injection risks\"}],\n)\nprint(resp.choices[0].message.content)",
+      "escalate": false,
+      "escalation_details": [],
+      "reproduced": true,
+      "fix_verified": true,
+      "steps": 6,
+      "tool_calls": [
+        "run_python",
+        "lookup_error_catalog",
+        "list_models",
+        "verify_fix",
+        "verify_fix",
+        "submit_diagnosis"
+      ],
+      "provider": "stub:rules-v1"
+    }
+  ]
+}

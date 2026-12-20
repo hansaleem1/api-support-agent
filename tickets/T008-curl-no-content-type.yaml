@@ -1,0 +1,13 @@
+id: T008
+title: "Body looks like valid JSON but API rejects it"
+customer_message: |
+  The JSON validates on jsonlint, yet the API keeps saying it can't parse the body.
+artifact:
+  type: curl
+  content: |
+    curl https://api.openai.com/v1/chat/completions \
+      -H "Authorization: Bearer $OPENAI_API_KEY" \
+      -d '{"model": "gpt-4o-mini", "messages": [{"role": "user", "content": "Hello"}]}'
+expected:
+  cause: missing_content_type
+  category: request_format

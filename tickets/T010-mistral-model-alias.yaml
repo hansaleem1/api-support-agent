@@ -1,0 +1,15 @@
+id: T010
+title: "Mistral endpoint returns model not found"
+customer_message: |
+  We point our OpenAI-compatible client at Mistral. The call fails with a 404 saying the
+  model doesn't exist. We copied the model name from a blog post.
+artifact:
+  type: curl
+  content: |
+    curl https://api.mistral.ai/v1/chat/completions \
+      -H "Content-Type: application/json" \
+      -H "Authorization: Bearer $MISTRAL_API_KEY" \
+      -d '{"model": "mistral-large", "messages": [{"role": "user", "content": "Bonjour"}]}'
+expected:
+  cause: model_not_found
+  category: models
