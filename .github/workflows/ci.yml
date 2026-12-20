@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check src tests
+      - name: Tests (offline, no API keys)
+        run: pytest
+      - name: Offline eval
+        env:
+          SUPPORT_AGENT_PROVIDER: stub
+        run: support eval --min-accuracy 0.9 --min-fix-rate 0.9 --out eval_results_ci
+      - name: Batch report
+        env:
+          SUPPORT_AGENT_PROVIDER: stub
+        run: support batch tickets/batch/sample_tickets.csv --out reports_ci/recurring_issues.md
+      - uses: actions/upload-artifact@v4
+        if: matrix.python-version == '3.11'
+        with:
+          name: eval-and-report
+          path: |
+            eval_results_ci/
+            reports_ci/
